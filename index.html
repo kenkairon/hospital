@@ -1,0 +1,506 @@
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+
+    body {
+        font-family: var(--font-sans)
+    }
+
+    .wrap {
+        padding: 1rem 0;
+        max-width: 800px;
+        margin: 0 auto
+    }
+
+    .header {
+        background: var(--color-background-secondary);
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: var(--border-radius-lg);
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem
+    }
+
+    .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #c0392b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 500;
+        font-size: 13px;
+        flex-shrink: 0
+    }
+
+    .title {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--color-text-primary)
+    }
+
+    .subtitle {
+        font-size: 13px;
+        color: var(--color-text-secondary);
+        margin-top: 2px
+    }
+
+    .tabs {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 1rem
+    }
+
+    .tab {
+        padding: 6px 14px;
+        border: 0.5px solid var(--color-border-secondary);
+        border-radius: var(--border-radius-md);
+        background: var(--color-background-primary);
+        color: var(--color-text-secondary);
+        font-size: 13px;
+        cursor: pointer;
+        transition: all .15s
+    }
+
+    .tab:hover {
+        background: var(--color-background-secondary)
+    }
+
+    .tab.active {
+        background: #c0392b;
+        color: #fff;
+        border-color: #c0392b
+    }
+
+    .progress-bar {
+        background: var(--color-background-secondary);
+        border-radius: 4px;
+        height: 6px;
+        margin-bottom: 1rem;
+        overflow: hidden
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: #c0392b;
+        border-radius: 4px;
+        transition: width .3s
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 1rem
+    }
+
+    .stat {
+        background: var(--color-background-secondary);
+        border-radius: var(--border-radius-md);
+        padding: .75rem;
+        text-align: center
+    }
+
+    .stat-val {
+        font-size: 20px;
+        font-weight: 500;
+        color: var(--color-text-primary)
+    }
+
+    .stat-lbl {
+        font-size: 11px;
+        color: var(--color-text-secondary);
+        margin-top: 2px
+    }
+
+    .questions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px
+    }
+
+    .q-card {
+        background: var(--color-background-primary);
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: var(--border-radius-lg);
+        padding: 1rem 1.25rem;
+        transition: border-color .2s
+    }
+
+    .q-card.correct {
+        border-color: #27ae60
+    }
+
+    .q-card.wrong {
+        border-color: #e74c3c
+    }
+
+    .q-num {
+        font-size: 12px;
+        color: var(--color-text-tertiary);
+        margin-bottom: 4px
+    }
+
+    .q-text {
+        font-size: 14px;
+        color: var(--color-text-primary);
+        margin-bottom: 10px;
+        font-weight: 500;
+        line-height: 1.5
+    }
+
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 6px
+    }
+
+    .opt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border: 0.5px solid var(--color-border-tertiary);
+        border-radius: var(--border-radius-md);
+        cursor: pointer;
+        transition: all .15s;
+        font-size: 13px;
+        color: var(--color-text-primary)
+    }
+
+    .opt:hover:not(.disabled) {
+        background: var(--color-background-secondary);
+        border-color: var(--color-border-secondary)
+    }
+
+    .opt.selected {
+        border-color: #3498db;
+        background: rgba(52, 152, 219, .08)
+    }
+
+    .opt.correct-ans {
+        border-color: #27ae60;
+        background: rgba(39, 174, 96, .1);
+        color: #27ae60;
+        font-weight: 500
+    }
+
+    .opt.wrong-ans {
+        border-color: #e74c3c;
+        background: rgba(231, 76, 60, .08);
+        color: #e74c3c
+    }
+
+    .opt.disabled {
+        cursor: default
+    }
+
+    .opt-letter {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: 0.5px solid var(--color-border-secondary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 500;
+        flex-shrink: 0;
+        color: var(--color-text-secondary)
+    }
+
+    .opt.selected .opt-letter {
+        border-color: #3498db;
+        background: #3498db;
+        color: #fff
+    }
+
+    .opt.correct-ans .opt-letter {
+        border-color: #27ae60;
+        background: #27ae60;
+        color: #fff
+    }
+
+    .opt.wrong-ans .opt-letter {
+        border-color: #e74c3c;
+        background: #e74c3c;
+        color: #fff
+    }
+
+    .feedback {
+        font-size: 12px;
+        margin-top: 8px;
+        padding: 6px 10px;
+        border-radius: var(--border-radius-md)
+    }
+
+    .feedback.ok {
+        background: rgba(39, 174, 96, .1);
+        color: #27ae60
+    }
+
+    .feedback.ko {
+        background: rgba(231, 76, 60, .08);
+        color: #e74c3c
+    }
+
+    .btn-reset {
+        padding: 8px 20px;
+        border: 0.5px solid var(--color-border-secondary);
+        border-radius: var(--border-radius-md);
+        background: var(--color-background-primary);
+        color: var(--color-text-primary);
+        font-size: 13px;
+        cursor: pointer;
+        margin-top: 1rem
+    }
+
+    .btn-reset:hover {
+        background: var(--color-background-secondary)
+    }
+</style>
+
+<div class="wrap">
+    <h2 class="sr-only">Cuestionario FENATS - Prueba de Titularidad</h2>
+    <div class="header">
+        <div class="logo">FENATS</div>
+        <div>
+            <div class="title">Cuestionario Prueba de Titularidad</div>
+            <div class="subtitle">FENATS Región Valparaíso — Base Quilpué · 100 preguntas</div>
+        </div>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="prog" style="width:0%"></div>
+    </div>
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-val" id="s-ans">0</div>
+            <div class="stat-lbl">Respondidas</div>
+        </div>
+        <div class="stat">
+            <div class="stat-val" id="s-ok" style="color:#27ae60">0</div>
+            <div class="stat-lbl">Correctas</div>
+        </div>
+        <div class="stat">
+            <div class="stat-val" id="s-ko" style="color:#e74c3c">0</div>
+            <div class="stat-lbl">Incorrectas</div>
+        </div>
+        <div class="stat">
+            <div class="stat-val" id="s-pct">0%</div>
+            <div class="stat-lbl">Puntaje</div>
+        </div>
+    </div>
+
+    <div class="questions" id="qlist"></div>
+    <button class="btn-reset" onclick="resetAll()">↺ Reiniciar cuestionario</button>
+</div>
+
+<script>
+    const ANSWERS = { 1: 'B', 2: 'B', 3: 'C', 4: 'A', 5: 'C', 6: 'B', 7: 'B', 8: 'B', 9: 'C', 10: 'C', 11: 'B', 12: 'B', 13: 'B', 14: 'B', 15: 'B', 16: 'B', 17: 'B', 18: 'B', 19: 'B', 20: 'B', 21: 'B', 22: 'B', 23: 'B', 24: 'B', 25: 'B', 26: 'B', 27: 'B', 28: 'B', 29: 'B', 30: 'B', 31: 'B', 32: 'B', 33: 'B', 34: 'B', 35: 'B', 36: 'B', 37: 'B', 38: 'B', 39: 'A', 40: 'B', 41: 'B', 42: 'B', 43: 'B', 44: 'C', 45: 'B', 46: 'B', 47: 'B', 48: 'B', 49: 'B', 50: 'B', 51: 'A', 52: 'B', 53: 'B', 54: 'A', 55: 'B', 56: 'B', 57: 'B', 58: 'B', 59: 'B', 60: 'B', 61: 'B', 62: 'B', 63: 'B', 64: 'B', 65: 'B', 66: 'B', 67: 'C', 68: 'B', 69: 'B', 70: 'B', 71: 'A', 72: 'A', 73: 'D', 74: 'B', 75: 'B', 76: 'C', 77: 'B', 78: 'A', 79: 'B', 80: 'C', 81: 'B', 82: 'B', 83: 'B', 84: 'B', 85: 'B', 86: 'B', 87: 'B', 88: 'B', 89: 'B', 90: 'C', 91: 'B', 92: 'B', 93: 'B', 94: 'B', 95: 'B', 96: 'B', 97: 'B', 98: 'B', 99: 'B', 100: 'B' };
+
+    const QS = [
+        { n: 1, t: 'El Servicio Nacional de Salud (SNS) fue creado en:', o: ['1924', '1952', '1979', '2005'] },
+        { n: 2, t: 'El sistema actual de salud en Chile se caracteriza por ser:', o: ['Totalmente privado', 'Mixto público-privado', 'Municipal exclusivamente', 'Militar'] },
+        { n: 3, t: 'El SSVQP abarca:', o: ['10 comunas', '15 comunas', '18 comunas', '25 comunas'] },
+        { n: 4, t: 'APS significa:', o: ['Atención Primaria de Salud', 'Administración Pública Sanitaria', 'Atención Preventiva Social', 'Área Pública Sectorial'] },
+        { n: 5, t: 'La red asistencial incluye:', o: ['Solo hospitales', 'Solo APS', 'APS + hospitales', 'Clínicas privadas'] },
+        { n: 6, t: 'SAMU corresponde a:', o: ['Atención hospitalaria', 'Urgencia prehospitalaria', 'Atención primaria', 'Servicio administrativo'] },
+        { n: 7, t: 'La misión del sistema de salud busca:', o: ['Ganancias económicas', 'Atención integral', 'Reducción de personal', 'Privatización'] },
+        { n: 8, t: 'La visión del sistema considera:', o: ['Salud como privilegio', 'Salud como derecho', 'Salud opcional', 'Salud privada'] },
+        { n: 9, t: 'El SSVQP tiene aproximadamente:', o: ['500 mil habitantes', '800 mil habitantes', '1.1 millones', '2 millones'] },
+        { n: 10, t: 'La red APS del SSVQP tiene:', o: ['50 dispositivos', '80 dispositivos', '121 dispositivos', '200 dispositivos'] },
+        { n: 11, t: 'El hospital de alta complejidad:', o: ['Tiene menos recursos', 'Tiene mayor capacidad resolutiva', 'No atiende urgencias', 'Es privado'] },
+        { n: 12, t: 'La gestión asistencial coordina:', o: ['Solo médicos', 'Toda la red', 'Solo enfermería', 'Solo administración'] },
+        { n: 13, t: 'Un objetivo de gestión asistencial es:', o: ['Reducir calidad', 'Aumentar eficiencia', 'Eliminar APS', 'Privatizar'] },
+        { n: 14, t: 'La continuidad del cuidado implica:', o: ['Atención aislada', 'Atención integrada', 'Atención privada', 'Atención intermitente'] },
+        { n: 15, t: 'El sistema de salud es:', o: ['Individual', 'Integrado', 'Aislado', 'Privado'] },
+        { n: 16, t: 'El cambio epidemiológico implica:', o: ['Menos enfermedades', 'Nuevos perfiles de salud', 'Menos población', 'Menos atención'] },
+        { n: 17, t: 'El envejecimiento poblacional genera:', o: ['Menos demanda', 'Más demanda de salud', 'Igual demanda', 'Ninguna'] },
+        { n: 18, t: 'La atención primaria es:', o: ['Alta complejidad', 'Primer nivel', 'Especializada', 'Privada'] },
+        { n: 19, t: 'El hospital cumple función de:', o: ['Solo prevención', 'Recuperación y rehabilitación', 'Solo administración', 'Solo urgencia'] },
+        { n: 20, t: 'El sistema busca:', o: ['Lucro', 'Equidad', 'Privatización', 'Reducción'] },
+        { n: 21, t: 'La planta corresponde a:', o: ['Cargo temporal', 'Cargo permanente', 'Cargo privado', 'Honorario'] },
+        { n: 22, t: 'La contrata es:', o: ['Permanente', 'Transitoria', 'Privada', 'Vitalicia'] },
+        { n: 23, t: 'Honorarios:', o: ['Son funcionarios públicos', 'No son funcionarios', 'Son planta', 'Son carrera'] },
+        { n: 24, t: 'La carrera funcionaria se basa en:', o: ['Edad', 'Mérito', 'Sueldo', 'Tiempo'] },
+        { n: 25, t: 'El escalafón ordena según:', o: ['Edad', 'Calificación', 'Sueldo', 'Turno'] },
+        { n: 26, t: 'El cargo público es:', o: ['Trabajo privado', 'Función estatal', 'Trabajo independiente', 'Honorario'] },
+        { n: 27, t: 'Dotación es:', o: ['Sueldo', 'Número de cargos', 'Jornada', 'Beneficio'] },
+        { n: 28, t: 'El empleo público busca:', o: ['Lucro', 'Servicio', 'Privatización', 'Beneficio personal'] },
+        { n: 29, t: 'El funcionario de planta tiene:', o: ['Inestabilidad', 'Estabilidad', 'Temporalidad', 'Honorario'] },
+        { n: 30, t: 'La contrata dura:', o: ['Indefinido', '1 año', '5 años', 'Permanente'] },
+        { n: 31, t: 'El estatuto regula:', o: ['Vida privada', 'Empleo público', 'Salud', 'Educación'] },
+        { n: 32, t: 'El mérito permite:', o: ['Despido', 'Ascenso', 'Multa', 'Castigo'] },
+        { n: 33, t: 'El ascenso depende de:', o: ['Edad', 'Mérito', 'Turno', 'Sueldo'] },
+        { n: 34, t: 'El funcionario debe:', o: ['Ignorar normas', 'Cumplir funciones', 'Faltar', 'Delegar todo'] },
+        { n: 35, t: 'Está prohibido:', o: ['Trabajar', 'Corrupción', 'Capacitación', 'Licencia'] },
+        { n: 36, t: 'Probidad significa:', o: ['Rapidez', 'Honestidad', 'Fuerza', 'Poder'] },
+        { n: 37, t: 'La función pública exige:', o: ['Beneficio propio', 'Interés general', 'Privado', 'Familiar'] },
+        { n: 38, t: 'La jerarquía implica:', o: ['Igualdad total', 'Subordinación', 'Libertad total', 'Privacidad'] },
+        { n: 39, t: 'El funcionario debe respetar:', o: ['Normas', 'Solo jefes', 'Solo leyes', 'Nada'] },
+        { n: 40, t: 'El estatuto busca:', o: ['Castigar', 'Regular', 'Privatizar', 'Reducir'] },
+        { n: 41, t: 'El sueldo es:', o: ['Variable', 'Fijo', 'Ocasional', 'Extra'] },
+        { n: 42, t: 'La remuneración incluye:', o: ['Solo sueldo', 'Sueldo + asignaciones', 'Bonos privados', 'Donaciones'] },
+        { n: 43, t: 'Las remuneraciones son:', o: ['Renunciables', 'Irrenunciables', 'Variables', 'Opcionales'] },
+        { n: 44, t: 'Son inembargables:', o: ['Siempre', 'Nunca', 'Con excepciones', 'Opcional'] },
+        { n: 45, t: 'Asignación de turno es:', o: ['Multa', 'Pago adicional', 'Descuento', 'Castigo'] },
+        { n: 46, t: 'Turno es incompatible con:', o: ['Sueldo', 'Horas extra', 'Descanso', 'Licencia'] },
+        { n: 47, t: 'Jornada laboral:', o: ['40 hrs', '44 hrs', '50 hrs', '60 hrs'] },
+        { n: 48, t: 'Máximo diario:', o: ['8 hrs', '9 hrs', '10 hrs', '12 hrs'] },
+        { n: 49, t: 'Un derecho es:', o: ['No trabajar', 'Capacitación', 'Faltar', 'Ignorar'] },
+        { n: 50, t: 'Un deber es:', o: ['Llegar tarde', 'Cumplir funciones', 'Ignorar normas', 'Faltar'] },
+        { n: 51, t: 'El funcionario tiene derecho a:', o: ['Licencia', 'Castigo', 'Multa', 'Suspensión'] },
+        { n: 52, t: 'El feriado legal mínimo es:', o: ['10 días', '15 días', '20 días', '25 días'] },
+        { n: 53, t: 'Protección al denunciante implica:', o: ['Despido', 'Protección', 'Traslado', 'Multa'] },
+        { n: 54, t: 'El funcionario debe:', o: ['Denunciar irregularidades', 'Ocultar', 'Ignorar', 'Callar'] },
+        { n: 55, t: 'Recursos públicos deben:', o: ['Usarse libremente', 'Usarse correctamente', 'No usarse', 'Privarse'] },
+        { n: 56, t: 'La probidad es:', o: ['Opcional', 'Obligatoria', 'Privada', 'Legal'] },
+        { n: 57, t: 'El funcionario no puede:', o: ['Trabajar', 'Corromper', 'Capacitarse', 'Asistir'] },
+        { n: 58, t: 'El trabajo extraordinario:', o: ['No existe', 'Se compensa', 'Se ignora', 'Es ilegal'] },
+        { n: 59, t: 'La remuneración es:', o: ['Privada', 'Pública', 'Voluntaria', 'Opcional'] },
+        { n: 60, t: 'El sueldo depende de:', o: ['Edad', 'Grado', 'Turno', 'Licencia'] },
+        { n: 61, t: 'El período calificatorio dura:', o: ['6 meses', '1 año', '2 años', '3 años'] },
+        { n: 62, t: 'La precalificación la realiza:', o: ['Director', 'Jefe directo', 'Contraloría', 'Ministro'] },
+        { n: 63, t: 'La calificación la realiza:', o: ['Jefe', 'Junta', 'Contraloría', 'Ministro'] },
+        { n: 64, t: 'La apelación se realiza ante:', o: ['Jefe', 'Director', 'Tribunal', 'Contraloría'] },
+        { n: 65, t: 'Contraloría revisa:', o: ['Mérito', 'Legalidad', 'Sueldo', 'Edad'] },
+        { n: 66, t: 'Lista 1 significa:', o: ['Mala', 'Distinción', 'Regular', 'Eliminación'] },
+        { n: 67, t: 'Lista 4 significa:', o: ['Buena', 'Regular', 'Eliminación', 'Distinción'] },
+        { n: 68, t: 'Lista 3 es:', o: ['Excelente', 'Condicional', 'Distinción', 'Superior'] },
+        { n: 69, t: 'Dos años lista 3 implica:', o: ['Ascenso', 'Retiro', 'Bono', 'Premio'] },
+        { n: 70, t: 'La hoja de vida registra:', o: ['Sueldo', 'Conducta', 'Edad', 'Familia'] },
+        { n: 71, t: 'Factores de evaluación incluyen:', o: ['Rendimiento', 'Edad', 'Sueldo', 'Familia'] },
+        { n: 72, t: 'Subfactor es:', o: ['Cantidad trabajo', 'Edad', 'Sueldo', 'Licencia'] },
+        { n: 73, t: 'Puntaje lista 1:', o: ['10-29', '30-49', '50-59', '60-70'] },
+        { n: 74, t: 'La evaluación mide:', o: ['Futuro', 'Pasado', 'Presente', 'Aleatorio'] },
+        { n: 75, t: 'El escalafón depende de:', o: ['Edad', 'Calificación', 'Sueldo', 'Turno'] },
+        { n: 76, t: 'Junta incluye:', o: ['Jefes', 'Funcionarios', 'Ambos', 'Ninguno'] },
+        { n: 77, t: 'Representante personal tiene:', o: ['Voz', 'Voto', 'Ambos', 'Ninguno'] },
+        { n: 78, t: 'Asociación tiene:', o: ['Voz', 'Voto', 'Ambos', 'Ninguno'] },
+        { n: 79, t: 'Notificación debe hacerse en:', o: ['1 día', '5 días', '10 días', '20 días'] },
+        { n: 80, t: 'Precalificación plazo:', o: ['3 días', '5 días', '7 días', '10 días'] },
+        { n: 81, t: 'Responsabilidad administrativa ocurre cuando:', o: ['Se cumple función', 'Se incumplen deberes', 'Se asciende', 'Se jubila'] },
+        { n: 82, t: 'Incluye:', o: ['Premio', 'Sanción', 'Ascenso', 'Bono'] },
+        { n: 83, t: 'Demérito afecta:', o: ['Salud', 'Calificación', 'Edad', 'Familia'] },
+        { n: 84, t: 'Sanción leve:', o: ['Destitución', 'Censura', 'Suspensión', 'Despido'] },
+        { n: 85, t: 'Multa es:', o: ['Premio', 'Descuento', 'Bono', 'Licencia'] },
+        { n: 86, t: 'Suspensión dura:', o: ['1 día', '30-90 días', '6 meses', '1 año'] },
+        { n: 87, t: 'Destitución es:', o: ['Cambio', 'Despido', 'Traslado', 'Ascenso'] },
+        { n: 88, t: 'Se aplica según:', o: ['Edad', 'Gravedad', 'Sueldo', 'Turno'] },
+        { n: 89, t: 'Falta grave implica:', o: ['Censura', 'Destitución', 'Bono', 'Premio'] },
+        { n: 90, t: 'Ausencia injustificada:', o: ['1 día', '2 días', '3 días', '5 días'] },
+        { n: 91, t: 'Denuncia falsa es:', o: ['Permitida', 'Sancionada', 'Legal', 'Neutral'] },
+        { n: 92, t: 'Hostigamiento es:', o: ['Legal', 'Sancionable', 'Permitido', 'Opcional'] },
+        { n: 93, t: 'Servicio de bienestar es:', o: ['Obligatorio', 'Voluntario', 'Privado', 'Judicial'] },
+        { n: 94, t: 'Entrega:', o: ['Multas', 'Beneficios', 'Castigos', 'Sanciones'] },
+        { n: 95, t: 'Estado:', o: ['No aporta', 'Aporta', 'Reduce', 'Elimina'] },
+        { n: 96, t: 'Bienestar es parte de:', o: ['Privado', 'Seguridad Estado', 'Hospital', 'Clínica'] },
+        { n: 97, t: 'Sanción depende de:', o: ['Edad', 'Gravedad', 'Sueldo', 'Turno'] },
+        { n: 98, t: 'Probidad implica:', o: ['Rapidez', 'Honestidad', 'Poder', 'Fuerza'] },
+        { n: 99, t: 'Función pública exige:', o: ['Interés personal', 'Interés general', 'Privado', 'Familiar'] },
+        { n: 100, t: 'El objetivo final del estatuto es:', o: ['Castigar', 'Regular función pública', 'Privatizar', 'Reducir'] }
+    ];
+
+    const SECTIONS = [
+        { label: 'Sistema de Salud', range: [1, 20] },
+        { label: 'Estatuto Admin.', range: [21, 40] },
+        { label: 'Remuneraciones', range: [41, 60] },
+        { label: 'Calificaciones', range: [61, 80] },
+        { label: 'Responsabilidad', range: [81, 100] }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    let userAnswers = {};
+    let activeSection = 0;
+
+    function getSection(n) { return Math.floor((n - 1) / 20) }
+
+    function buildTabs() {
+        const el = document.getElementById('tabs');
+        SECTIONS.forEach((s, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'tab' + (i === 0 ? ' active' : '');
+            btn.textContent = s.label;
+            btn.onclick = () => switchSection(i);
+            el.appendChild(btn);
+        });
+    }
+
+    function switchSection(i) {
+        activeSection = i;
+        document.querySelectorAll('.tab').forEach((t, j) => t.classList.toggle('active', j === i));
+        renderQuestions();
+    }
+
+    function renderQuestions() {
+        const [from, to] = SECTIONS[activeSection].range;
+        const list = document.getElementById('qlist');
+        list.innerHTML = '';
+        QS.filter(q => q.n >= from && q.n <= to).forEach(q => {
+            const card = document.createElement('div');
+            card.className = 'q-card';
+            card.id = 'card-' + q.n;
+            const ua = userAnswers[q.n];
+            const correct = ANSWERS[q.n];
+            if (ua) { card.classList.add(ua === correct ? 'correct' : 'wrong') }
+            const opts = q.o.map((o, i) => {
+                const l = LETTERS[i];
+                let cls = 'opt';
+                if (ua) {
+                    cls += ' disabled';
+                    if (l === correct) cls += ' correct-ans';
+                    else if (l === ua) cls += ' wrong-ans';
+                }
+                return `<div class="${cls}" onclick="answer(${q.n},'${l}')">
+        <span class="opt-letter">${l}</span>${o}</div>`;
+            }).join('');
+            let feedback = '';
+            if (ua) {
+                if (ua === correct) feedback = `<div class="feedback ok">✓ Correcto — ${correct}: ${q.o[LETTERS.indexOf(correct)]}</div>`;
+                else feedback = `<div class="feedback ko">✗ Incorrecto — La respuesta correcta es ${correct}: ${q.o[LETTERS.indexOf(correct)]}</div>`;
+            }
+            card.innerHTML = `<div class="q-num">Pregunta ${q.n}</div>
+      <div class="q-text">${q.t}</div>
+      <div class="options">${opts}</div>${feedback}`;
+            list.appendChild(card);
+        });
+        updateStats();
+    }
+
+    function answer(n, letter) {
+        if (userAnswers[n]) return;
+        userAnswers[n] = letter;
+        renderQuestions();
+    }
+
+    function updateStats() {
+        const total = 100;
+        const ans = Object.keys(userAnswers).length;
+        const ok = Object.entries(userAnswers).filter(([n, l]) => ANSWERS[n] === l).length;
+        const ko = ans - ok;
+        document.getElementById('s-ans').textContent = ans;
+        document.getElementById('s-ok').textContent = ok;
+        document.getElementById('s-ko').textContent = ko;
+        document.getElementById('s-pct').textContent = ans > 0 ? Math.round(ok / ans * 100) + '%' : '0%';
+        document.getElementById('prog').style.width = (ans / total * 100) + '%';
+    }
+
+    function resetAll() {
+        userAnswers = {};
+        renderQuestions();
+        updateStats();
+    }
+
+    buildTabs();
+    renderQuestions();
+</script>
